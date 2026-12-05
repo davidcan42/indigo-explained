@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indigo, explained</title>
+<meta name="description" content="How an HP Indigo digital press works: liquid electrophotography, ElectroInk, the plate, the ink developers, the hot blanket, the paper path and the LEPx belt engine, with interactive 3D drawings.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+<script type="module" src="js/parts.js"></script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Indigo, <em>explained</em></a>
+    <nav aria-label="Sections">
+      <a href="#figures">3D figures</a><a href="#cycle">The cycle</a><a href="#parts">Parts</a><a href="#ink">ElectroInk</a>
+      <a href="#modes">Modes</a><a href="#lepx">LEPx</a><a href="#presses">Presses</a><a href="#history">History</a><a href="#sources">Sources</a>
+    </nav>
+    <a class="btn cta" href="figure.html?m=press">Open the 3D press</a>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <section class="hero">
+    <div>
+      <span class="tag"><b>HP INDIGO</b>Liquid electrophotography, part by part</span>
+      <h1>How an HP Indigo press <em>actually prints</em></h1>
+      <p class="lede">An Indigo looks like an offset press and thinks like a laser printer. A laser draws each colour as electric charge on a plate, a liquid ink with particles a micron or two across jumps onto it, and a hot rubber blanket hands the whole ink film to the paper. Because nothing is left behind, every single impression can be a different image.</p>
+      <div class="hero-actions">
+        <a class="btn" href="figure.html?m=press">Fig. 01 · The print engine in 3D</a>
+        <a class="btn ghost" href="#cycle">Read the six steps</a>
+      </div>
+    </div>
+    <dl class="hero-facts">
+      <div><dt>Ink particle size</dt><dd>1–2 µm<sup><a href="#s2">2</a></sup></dd></div>
+      <div><dt>Plate charged to, then exposed to</dt><dd>−950 V → −50 V<sup><a href="#s3">3</a></sup></dd></div>
+      <div><dt>Blanket temperature</dt><dd>~100 °C, up to 165 °C<sup><a href="#s5">5</a><a href="#s7">7</a></sup></dd></div>
+      <div><dt>Ink on paper, per colour</dt><dd>under 1 µm<sup><a href="#s5">5</a></sup></dd></div>
+      <div><dt>Transfer, blanket to paper</dt><dd>100 %<sup><a href="#s4">4</a></sup></dd></div>
+      <div><dt>Presses installed worldwide</dt><dd>~7,000<sup><a href="#s21">21</a></sup></dd></div>
+    </dl>
+  </section>
+
+  <!-- ===================== FIGURES ===================== -->
+  <section class="block" id="figures">
+    <div class="head"><span class="n">1</span>Interactive drawings</div>
+    <h2>Three machines you can <em>slow down</em>, step and orbit</h2>
+    <p class="narrow muted">Each drawing runs from one driver angle, so you can pause it, step one phase at a time, scrub the chart at the bottom and drag to look around. The colours you see on the plate, blanket and paper are computed from the real order of the process, not painted on.</p>
+    <div class="figs">
+      <a class="fig-card" href="figure.html?m=press">
+        <img src="assets/fig-press.jpg" alt="3D drawing of the HP Indigo print engine: plate drum with seven ink developers, heated blanket drum, impression drum, feeder and stacker" loading="lazy">
+        <div class="body"><span class="k">Fig. 01 · Sheetfed engine</span><h3>How a sheet gets four colours</h3>
+          <p>Charge roller, laser writing head, seven BIDs, erase bar, heated blanket, gripper, feeder and stacker. Watch a sheet go round four times, one colour per turn, with a new serial number every sheet.</p>
+          <span class="go">Open figure →</span></div>
+      </a>
+      <a class="fig-card" href="figure.html?m=bid">
+        <img src="assets/fig-bid.jpg" alt="3D cross-section of a binary ink developer under a slice of the imaging plate" loading="lazy">
+        <div class="body"><span class="k">Fig. 02 · Close-up</span><h3>Inside a Binary Ink Developer</h3>
+          <p>Electrode, developer roller, squeegee, cleaner, wiper and sponge, with the measured voltages. See thin ink become paste and land only on the dots the laser wrote.</p>
+          <span class="go">Open figure →</span></div>
+      </a>
+      <a class="fig-card" href="figure.html?m=lepx">
+        <img src="assets/fig-lepx.jpg" alt="3D drawing of the HP Indigo V12 LEPx engine: six imaging engines under a long blanket belt feeding a label web" loading="lazy">
+        <div class="body"><span class="k">Fig. 03 · V12 / LEPx</span><h3>Six engines, one belt</h3>
+          <p>The newest architecture: six imaging drums with LED heads feed one long heated blanket belt, which lays all colours on a label web in a single pass at up to 120 m/min.</p>
+          <span class="go">Open figure →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================== CYCLE ===================== -->
+  <section class="block" id="cycle">
+    <div class="head"><span class="n">2</span>The LEP cycle</div>
+    <h2>Six steps, <em>every revolution</em></h2>
+    <div class="cycle">
+      <figure class="diagram" style="margin:0">
+        <svg viewBox="0 0 640 530" role="img" aria-labelledby="dgT">
+          <title id="dgT">Side section of an HP Indigo LEP engine with the six process steps numbered</title>
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#e5482f"/></marker>
+            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#cfd6e0" stroke-width="2"/></pattern>
+          </defs>
+          <g fill="none" stroke="#161b26" stroke-width="1.5">
+            <!-- paper path -->
+            <path d="M620 505 L470 505 C440 505 430 440 425.2 408.6" stroke="#8a93a3" stroke-dasharray="5 4"/>
+            <path d="M327.7 417.1 C315 450 300 505 270 505 L20 505" stroke="#8a93a3" stroke-dasharray="5 4"/>
+            <!-- drums -->
+            <circle cx="150" cy="170" r="100" fill="#eef1f5"/>
+            <circle cx="291.4" cy="311.4" r="100" fill="#e3e8ef"/>
+            <circle cx="378.4" cy="435.6" r="50" fill="#eef1f5"/>
+            <circle cx="150" cy="170" r="5" fill="#a4afbe"/><circle cx="291.4" cy="311.4" r="5" fill="#a4afbe"/><circle cx="378.4" cy="435.6" r="4" fill="#a4afbe"/>
+            <!-- sheet on the impression drum -->
+            <path d="M425.2 408.6 A54 54 0 0 0 327.7 417.1" stroke="#161b26" stroke-width="3"/>
+            <!-- ink on plate (after BIDs) and on blanket (between nips) -->
+            <path d="M 63.4 120 A 100 100 0 0 0 220.7 240.7" stroke="#1597d3" stroke-width="5" opacity=".75"/>
+            <path d="M 220.7 240.7 A 100 100 0 1 1 348.8 393.3" stroke="#1597d3" stroke-width="5" opacity=".75"/>
+            <!-- laser head -->
+            <rect x="108" y="14" width="84" height="34" fill="#fff"/>
+            <path d="M150 48 L150 70" stroke="#e5482f" stroke-width="2"/>
+            <!-- charge roller, cleaning, erase -->
+            <circle cx="223" cy="83" r="11" fill="#a4afbe"/>
+            <circle cx="260" cy="146" r="11" fill="#e6dcc6"/>
+            <rect x="193" y="262" width="14" height="9" fill="#d7ecfb" transform="rotate(-63 200 266)"/>
+            <!-- BIDs -->
+            <g stroke-width="1.2">
+              <circle cx="47.8" cy="111" r="10" fill="#1597d3"/><circle cx="33.8" cy="149.5" r="10" fill="#d42a7f"/>
+              <circle cx="33.8" cy="190.5" r="10" fill="#e2ab00"/><circle cx="47.8" cy="229" r="10" fill="#4a5263"/>
+              <circle cx="74.1" cy="260.4" r="10" fill="#f4f6f9"/><circle cx="109.6" cy="280.9" r="10" fill="#b9c1cc"/><circle cx="150" cy="288" r="10" fill="#ff6fb1"/>
+            </g>
+            <!-- heater lamps -->
+            <g stroke="#e5482f" stroke-width="1.2" fill="#e88a5a">
+              <circle cx="303.5" cy="196" r="6"/><circle cx="359.6" cy="217.6" r="6"/><circle cx="397.4" cy="264.2" r="6"/><circle cx="406.8" cy="323.5" r="6"/>
+            </g>
+            <!-- rotation arrows -->
+            <path d="M 95 92 A 95 95 0 0 0 66 133" stroke="#e5482f" marker-end="url(#ar)"/>
+            <path d="M 225 370 A 92 92 0 0 1 200 320" stroke="#e5482f" marker-end="url(#ar)" transform="rotate(180 291.4 311.4)"/>
+            <path d="M 345 455 A 40 40 0 0 0 365 473" stroke="#e5482f" marker-end="url(#ar)"/>
+          </g>
+          <!-- numbered steps -->
+          <g font-family="Geist Mono, monospace" font-size="12" font-weight="500" text-anchor="middle">
+            <g><circle cx="252" cy="62" r="11" fill="#f8f9fb" stroke="#161b26" stroke-width="1.5"/><text x="252" y="66">1</text></g>
+            <g><circle cx="210" cy="31" r="11" fill="#f8f9fb" stroke="#161b26" stroke-width="1.5"/><text x="210" y="35">2</text></g>
+            <g><circle cx="12" cy="170" r="11" fill="#f8f9fb" stroke="#161b26" stroke-width="1.5"/><text x="12" y="174">3</text></g>
+            <g><circle cx="243" cy="226" r="11" fill="#f8f9fb" stroke="#161b26" stroke-width="1.5"/><text x="243" y="230">4</text></g>
+            <g><circle cx="335" cy="383" r="11" fill="#f8f9fb" stroke="#161b26" stroke-width="1.5"/><text x="335" y="387">5</text></g>
+            <g><circle cx="287" cy="128" r="11" fill="#f8f9fb" stroke="#161b26" stroke-width="1.5"/><text x="287" y="132">6</text></g>
+          </g>
+          <g font-family="Geist Mono, monospace" font-size="11" fill="#4a5263">
+            <text x="228" y="35">LASER HEAD</text>
+            <text x="104" y="200">PLATE (PIP)</text><text x="236" y="352">BLANKET (ITM)</text><text x="436" y="452">IMPRESSION</text>
+            <text x="440" y="223">HEATER LAMPS</text>
+            <text x="520" y="497">FEEDER →</text><text x="22" y="497">← STACKER</text>
+            <text x="60" y="318">7 BIDs</text>
+          </g>
+        </svg>
+        <figcaption>Side section, after HP's own cutaways [2][3]. Plate and blanket are each two frames round, the impression drum one. Cyan band: one separation travelling from developer to paper.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li><div><b>Charge</b><p>A charge roller, driven by AC with a DC bias, puts an even negative charge on the photo imaging plate (PIP): about −950 V. Older presses used three scorotron wires instead.<sup><a href="#s3">3</a></sup></p></div></li>
+        <li><div><b>Write</b><p>A laser head sweeps a bundle of beams across the drum with a spinning polygon mirror. Wherever it fires, the photoconductor leaks its charge and drops to about −50 V. The image now exists only as voltage.<sup><a href="#s3">3</a><a href="#s2">2</a></sup></p></div></li>
+        <li><div><b>Develop</b><p>The Binary Ink Developer for this colour (one of up to seven) swings in. Its roller carries a paste of charged ink. Exposed dots pull the ink across; the −950 V background pushes it back. All or nothing, so "binary".<sup><a href="#s3">3</a><a href="#s8">8</a></sup></p></div></li>
+        <li><div><b>Hand to the blanket</b><p>Just before the nip an LED bar floods the plate, then the image transfers electrostatically to a heated rubber blanket. The heat boils off most of the oil and the particles fuse into a tacky, almost dry film.<sup><a href="#s4">4</a><a href="#s3">3</a></sup></p></div></li>
+        <li><div><b>Hand to the paper</b><p>The blanket presses the sheet against the impression drum. The cooler paper freezes the film and peels <em>all</em> of it off. No ink is split or left behind, so the next turn can carry a completely different image.<sup><a href="#s4">4</a><a href="#s5">5</a></sup></p></div></li>
+        <li><div><b>Clean and repeat</b><p>A cleaning station wets the plate with cold imaging oil, sponges and wipes off the leftovers, and cools it after touching the hot blanket. Then the next colour starts.<sup><a href="#s2">2</a><a href="#s11">11</a></sup></p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== PARTS ===================== -->
+  <section class="block" id="parts">
+    <div class="head"><span class="n">3</span>Component catalogue</div>
+    <h2>What is inside the <em>engine</em></h2>
+    <p class="narrow muted">Numbers are from HP papers, patents and the HP Indigo 7000 User Guide. Where only one generation is documented, it says which.</p>
+    <div class="parts">
+      <div class="part"><figure class="pv"><canvas data-spot="pip" role="img" aria-label="Live 3D close-up of the photo imaging plate. Drag sideways to turn it."></canvas><span class="pv-tag">Live 3D · drag to turn</span><a class="pv-open" href="figure.html?m=press&amp;part=pip">Open in 3D &#8599;</a></figure><span class="no">01 · IMAGING</span><h3>Photo Imaging Plate (PIP)</h3><p>A replaceable foil, not a coated drum: organic photoconductor over aluminium over a PET backing, wrapped round the imaging drum and held at its trailing edge by imaging oil. One seam per turn; the charge roller lifts clear of it.</p><div class="spec">Operator-replaceable · B2 presses: automatic replacement system<sup><a href="#s10">10</a><a href="#s3">3</a><a href="#s12">12</a></sup></div></div>
+      <div class="part"><figure class="pv"><canvas data-spot="charge" role="img" aria-label="Live 3D close-up of the charge roller. Drag sideways to turn it."></canvas><span class="pv-tag">Live 3D · drag to turn</span><a class="pv-open" href="figure.html?m=press&amp;part=charge">Open in 3D &#8599;</a></figure><span class="no">02 · IMAGING</span><h3>Charge roller</h3><p>Replaced the scorotron wires in Series 3 (HP Indigo 7000). AC plus DC bias charges by small air breakdowns. It can reach −1,400 V for a 40 % margin and lasts over 500,000 impressions.</p><div class="spec">PIP target ≈ −950 V, ±1 %<sup><a href="#s3">3</a></sup></div></div>
+      <div class="part"><figure class="pv"><canvas data-spot="laser" role="img" aria-label="Live 3D close-up of the laser writing head. Drag sideways to turn it."></canvas><span class="pv-tag">Live 3D · drag to turn</span><a class="pv-open" href="figure.html?m=press&amp;part=laser">Open in 3D &#8599;</a></figure><span class="no">03 · IMAGING</span><h3>Laser writing head</h3><p>Diode lasers, a polygon mirror and a scan lens write swaths across the drum. Series 2 used 12 beams and a 6-facet mirror at 33,000 rpm. The 7000 used 18 of 22 channels at 38,200 rpm. Today's standard head has 28 beams; the HD head 40.</p><div class="spec">812 dpi · HD 1,625 dpi · addressability 2438 × 2438<sup><a href="#s3">3</a><a href="#s6">6</a><a href="#s2">2</a></sup></div></div>
+      <div class="part"><figure class="pv"><canvas data-spot="bids" role="img" aria-label="Live 3D close-up of the binary ink developers. Drag sideways to turn it."></canvas><span class="pv-tag">Live 3D · drag to turn</span><a class="pv-open" href="figure.html?m=press&amp;part=bids">Open in 3D &#8599;</a></figure><span class="no">04 · INKING</span><h3>Binary Ink Developers (BIDs)</h3><p>One per colour, up to seven around the plate, each engaging only while its colour passes. Inside: electrode, developer roller, squeegee, cleaner roller, wiper, sponge and squeezer. See Fig. 02.</p><div class="spec">Electrode −1,010 to −1,350 V · roller −450 V · squeegee −750 V<sup><a href="#s8">8</a></sup></div></div>
+      <div class="part"><figure class="pv pv-svg"><svg class="pv-anim" viewBox="0 0 360 225" role="img" aria-label="Animated diagram: ink paste is pumped from the can into the tank and diluted with imaging oil; the tank feeds the developer and unused ink drains back to the tank.">
+  <g fill="none" stroke="#8a93a3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".35">
+    <path id="pvInkA" d="M76 140 H100 V52 H162 V72"/>
+    <path id="pvOil" d="M210 14 V72"/>
+    <path id="pvInkB" d="M236 120 H276"/>
+    <path id="pvRet" d="M300 134 V150 H238"/>
+  </g>
+  <g fill="none" stroke="#161b26" stroke-width="1.4" stroke-linejoin="round">
+    <rect x="20" y="70" width="56" height="90" rx="4" fill="#fff"/>
+    <rect x="21" y="86" width="54" height="73" fill="#d42a7f" stroke="none"/>
+    <ellipse cx="48" cy="70" rx="28" ry="5" fill="#eef1f5"/>
+    <rect x="90" y="82" width="20" height="30" fill="#dde3ec"/>
+    <rect x="94" y="88" width="12" height="6" fill="#a4afbe"><animateTransform attributeName="transform" type="translate" values="0 0;0 12;0 0" dur="1.2s" repeatCount="indefinite"/></rect>
+    <rect x="140" y="70" width="96" height="90" rx="3" fill="#fff"/>
+    <path d="M141 98 Q165 94 188 98 T235 98 V159 H141 Z" fill="#d42a7f" fill-opacity=".24" stroke="none"><animate attributeName="d" values="M141 98 Q165 94 188 98 T235 98 V159 H141 Z;M141 98 Q165 102 188 98 T235 98 V159 H141 Z;M141 98 Q165 94 188 98 T235 98 V159 H141 Z" dur="2.4s" repeatCount="indefinite"/></path>
+    <path d="M178 70 V136" stroke-width="1.2"/>
+    <g transform="translate(178 138)"><g><path d="M-11 0 H11 M0 -5 V5"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.6s" repeatCount="indefinite"/></g></g>
+    <path d="M222 70 V118" stroke-width="1.2"/><circle cx="222" cy="122" r="4" fill="#2f7de1"/>
+    <path d="M246 82 Q300 64 354 82" stroke-width="1.6"/>
+    <circle cx="300" cy="110" r="24" fill="#eef1f5"/>
+    <path d="M300 86 A24 24 0 0 1 324 110" stroke="#d42a7f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M270 92 A33 33 0 0 0 284 138" stroke="#d39a63" stroke-width="4"/>
+    <g transform="translate(300 110)"><g><path d="M0 0 V-24" stroke="#e5482f"/><animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="3s" repeatCount="indefinite"/></g></g>
+  </g>
+  <g fill="#d42a7f">
+    <circle r="3"><animateMotion dur="3.2s" repeatCount="indefinite" begin="0s"><mpath href="#pvInkA"/></animateMotion></circle>
+    <circle r="3"><animateMotion dur="3.2s" repeatCount="indefinite" begin="-1.6s"><mpath href="#pvInkA"/></animateMotion></circle>
+    <circle r="2.4" fill-opacity=".55"><animateMotion dur="1.2s" repeatCount="indefinite" begin="0s"><mpath href="#pvInkB"/></animateMotion></circle>
+    <circle r="2.4" fill-opacity=".55"><animateMotion dur="1.2s" repeatCount="indefinite" begin="-.6s"><mpath href="#pvInkB"/></animateMotion></circle>
+    <circle r="2.2" fill-opacity=".35"><animateMotion dur="1.6s" repeatCount="indefinite" begin="0s"><mpath href="#pvRet"/></animateMotion></circle>
+    <circle r="2.2" fill-opacity=".35"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-.8s"><mpath href="#pvRet"/></animateMotion></circle>
+  </g>
+  <g fill="#c3ccd8">
+    <circle r="2.6"><animateMotion dur="1.6s" repeatCount="indefinite" begin="0s"><mpath href="#pvOil"/></animateMotion></circle>
+    <circle r="2.6"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-.8s"><mpath href="#pvOil"/></animateMotion></circle>
+  </g>
+  <g font-family="Geist Mono, monospace" font-size="9" letter-spacing=".4" fill="#4a5263" text-anchor="middle">
+    <text x="48" y="182" fill="#161b26">INK CAN</text><text x="48" y="195">paste ~20%</text>
+    <text x="100" y="182" fill="#161b26">PUMP</text>
+    <text x="218" y="28" text-anchor="start">IMAGING OIL</text>
+    <text x="188" y="182" fill="#161b26">TANK</text><text x="188" y="195">~2% solids</text>
+    <text x="268" y="164">drain</text>
+    <text x="300" y="182" fill="#161b26">BID</text><text x="300" y="195">20–25% on roller</text>
+    <text x="300" y="58">PLATE</text>
+  </g>
+</svg><span class="pv-tag">Diagram · not in the 3D model</span></figure><span class="no">05 · INKING</span><h3>Ink tanks and cans</h3><p>Concentrated ink comes as a paste in cans. A piston and gear pump dose it into tanks, where it is diluted with imaging oil and charge control fluid and watched for density, conductivity, temperature and level.</p><div class="spec">Can ~20 % solids → tank ~2 % → BID 20–25 %<sup><a href="#s3">3</a><a href="#s7">7</a></sup></div></div>
+      <div class="part"><figure class="pv"><canvas data-spot="erase" role="img" aria-label="Live 3D close-up of the pre-transfer erase bar. Drag sideways to turn it."></canvas><span class="pv-tag">Live 3D · drag to turn</span><a class="pv-open" href="figure.html?m=press&amp;part=erase">Open in 3D &#8599;</a></figure><span class="no">06 · TRANSFER</span><h3>Pre-transfer erase</h3><p>An LED bar floods the plate just before the blanket nip, so stray charge on the background cannot spark across to the blanket.</p><div class="spec">Between the last BID and the blanket<sup><a href="#s4">4</a></sup></div></div>
+      <div class="part"><figure class="pv"><canvas data-spot="itm" role="img" aria-label="Live 3D close-up of the blanket drum. Drag sideways to turn it."></canvas><span class="pv-tag">Live 3D · drag to turn</span><a class="pv-open" href="figure.html?m=press&amp;part=itm">Open in 3D &#8599;</a></figure><span class="no">07 · TRANSFER</span><h3>Blanket drum (ITM)</h3><p>The intermediate transfer member: a replaceable rubber blanket clamped at both ends on a heated drum. From Series 3 it is two impressions round. Quartz-halogen lamps and an air knife sit in a hood over it.</p><div class="spec">~100 °C typical · up to 165 °C<sup><a href="#s3">3</a><a href="#s5">5</a><a href="#s7">7</a></sup></div></div>
+      <div class="part"><figure class="pv"><canvas data-spot="impression" role="img" aria-label="Live 3D close-up of the impression drum and gripper. Drag sideways to turn it."></canvas><span class="pv-tag">Live 3D · drag to turn</span><a class="pv-open" href="figure.html?m=press&amp;part=impression">Open in 3D &#8599;</a></figure><span class="no">08 · TRANSFER</span><h3>Impression drum</h3><p>Grips the sheet's front edge and holds it for as many turns as there are colours. Covered with replaceable impression paper that cushions the nip, swapped whenever the blanket is.</p><div class="spec">One frame round · gripper-to-gripper transport<sup><a href="#s7">7</a><a href="#s14">14</a></sup></div></div>
+      <div class="part"><figure class="pv"><canvas data-spot="clean" role="img" aria-label="Live 3D close-up of the cleaning station. Drag sideways to turn it."></canvas><span class="pv-tag">Live 3D · drag to turn</span><a class="pv-open" href="figure.html?m=press&amp;part=clean">Open in 3D &#8599;</a></figure><span class="no">09 · TRANSFER</span><h3>Cleaning station</h3><p>After the blanket nip: sponge rollers wetted with cold imaging oil, squeezers and a polyurethane wiper blade. It removes leftover ink and cools the plate.</p><div class="spec">Wiper line force ≈ 50 N/m (patent example)<sup><a href="#s11">11</a></sup></div></div>
+      <div class="part"><figure class="pv"><canvas data-spot="feeder" role="img" aria-label="Live 3D close-up of the feeder. Drag sideways to turn it."></canvas><span class="pv-tag">Live 3D · drag to turn</span><a class="pv-open" href="figure.html?m=press&amp;part=feeder">Open in 3D &#8599;</a></figure><span class="no">10 · PAPER</span><h3>Feeder and registration</h3><p>Drawers and a pile feeder (the 120K takes an 850 mm pile plus drawers, up to five sources). Cameras and edge alignment set each sheet before the gripper takes it.</p><div class="spec">7K+: four drawers, about 5,200 sheets<sup><a href="#s14">14</a><a href="#s15">15</a></sup></div></div>
+      <div class="part"><figure class="pv pv-svg"><svg class="pv-anim" viewBox="0 0 360 225" role="img" aria-label="Animated diagram: a vacuum arm lifts the printed sheet off the impression drum, a duplex conveyor turns it over and feeds it back blank side up.">
+  <defs>
+    <linearGradient id="pvPrint" x1="0" x2="1"><stop offset="0" stop-color="#1597d3"/><stop offset=".33" stop-color="#d42a7f"/><stop offset=".66" stop-color="#e2ab00"/><stop offset="1" stop-color="#4a5263"/></linearGradient>
+  </defs>
+  <path id="pvSheetPath" d="M138 62 L292 62 A56 56 0 0 1 292 174 L150 174 Q104 176 74 150" fill="none" stroke="#8a93a3" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <g fill="none" stroke="#161b26" stroke-width="1.4">
+    <rect x="128" y="182" width="190" height="20" rx="10" fill="#eef1f5"/>
+    <g transform="translate(138 192)"><g><circle r="8" fill="#c3ccd8"/><path d="M0 -8 V0" stroke="#e5482f"/><animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="1.4s" repeatCount="indefinite"/></g></g>
+    <g transform="translate(308 192)"><g><circle r="8" fill="#c3ccd8"/><path d="M0 -8 V0" stroke="#e5482f"/><animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="1.4s" repeatCount="indefinite"/></g></g>
+    <circle cx="95" cy="100" r="56" fill="#eef1f5"/>
+    <g transform="translate(95 100)"><g>
+      <circle r="9" fill="#a4afbe"/><path d="M0 -56 V-44 M-5 -50 H5" stroke-width="2.2"/><path d="M0 -42 V-30" stroke="#e5482f"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="5s" repeatCount="indefinite"/>
+    </g></g>
+    <circle cx="214" cy="22" r="5" fill="#a4afbe"/>
+    <g transform="translate(214 22)"><g>
+      <path d="M0 0 L-62 30" stroke-width="5" stroke="#a4afbe" stroke-linecap="round"/><path d="M0 0 L-62 30"/>
+      <path d="M-74 33 H-50" stroke-width="2"/><path d="M-72 36 a3 3 0 0 0 6 0 M-65 36 a3 3 0 0 0 6 0 M-58 36 a3 3 0 0 0 6 0" stroke-width="1.2"/>
+      <animateTransform attributeName="transform" type="rotate" values="0;-6;0;0" keyTimes="0;.25;.5;1" dur="5s" repeatCount="indefinite"/>
+    </g></g>
+  </g>
+  <g>
+    <rect x="-22" y="-5" width="44" height="4" fill="url(#pvPrint)" stroke="#161b26" stroke-width=".8"/>
+    <rect x="-22" y="-1" width="44" height="3" fill="#fff" stroke="#161b26" stroke-width=".8"/>
+    <animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#pvSheetPath"/></animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.9;1" dur="5s" repeatCount="indefinite"/>
+  </g>
+  <g font-family="Geist Mono, monospace" font-size="9" letter-spacing=".5" fill="#4a5263">
+    <text x="95" y="214" text-anchor="middle" fill="#161b26">IMPRESSION DRUM</text>
+    <text x="224" y="26" fill="#161b26">VACUUM ARM</text><text x="224" y="38">8 suction cups</text>
+    <text x="214" y="80" text-anchor="middle">side 1 printed, face up</text>
+    <text x="236" y="214" text-anchor="middle" fill="#161b26">DUPLEX CONVEYOR</text>
+    <text x="214" y="160" text-anchor="middle">turned over: side 2 up</text>
+  </g>
+</svg><span class="pv-tag">Diagram · not in the 3D model</span></figure><span class="no">11 · PAPER</span><h3>Perfector</h3><p>For two-sided printing a vacuum arm with eight suction cups peels the sheet off the drum, flips it via a duplex conveyor and feeds it back, without stopping the press.</p><div class="spec">HP Indigo 7000 · eight suction cups<sup><a href="#s6">6</a><a href="#s7">7</a></sup></div></div>
+      <div class="part"><figure class="pv"><canvas data-spot="delivery" role="img" aria-label="Live 3D close-up of the spectrophotometer and stacker. Drag sideways to turn it."></canvas><span class="pv-tag">Live 3D · drag to turn</span><a class="pv-open" href="figure.html?m=press&amp;part=delivery">Open in 3D &#8599;</a></figure><span class="no">12 · PAPER</span><h3>Vision, spectro, stacker</h3><p>An inline spectrophotometer and vision system check colour and flaws, rejecting and reprinting bad sheets. No dryer is needed: the ink is dry when it lands. The stacker lowers as the pile grows.</p><div class="spec">120K stacker: 640 mm with offset jogging<sup><a href="#s14">14</a><a href="#s2">2</a></sup></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== INK ===================== -->
+  <section class="block" id="ink">
+    <div class="head"><span class="n">4</span>ElectroInk</div>
+    <div class="two">
+      <div>
+        <h2>A liquid ink that <em>behaves like toner</em></h2>
+        <p>ElectroInk is pigment wrapped in a thermoplastic resin (an ethylene and methacrylic acid copolymer in HP's patent examples), ground into particles one to two microns across and carried in a clear isoparaffin oil, Isopar. A charge director makes each particle negative so electric fields can steer it.<sup><a href="#s8">8</a><a href="#s2">2</a></sup></p>
+        <p>The particles are not round. They are "tentacular", so on the hot blanket they tangle into a continuous film instead of a pile of beads. That film is so thin, under a micron per colour, that the paper's own texture shows through, closer to offset than to the glossy crust of dry toner.<sup><a href="#s5">5</a><a href="#s2">2</a></sup></p>
+        <p>Most of the oil never reaches the paper. Vapour from the blanket hoods goes through a chilled condenser and a water separator and is reused in the ink tanks and the cleaning station.<sup><a href="#s3">3</a></sup></p>
+      </div>
+      <div>
+        <h3>Particle size</h3>
+        <div class="bars">
+          <div class="bar-row"><span>ElectroInk</span><span class="track"><span class="fill" style="width:16%"></span></span><span class="v">1–2 µm</span></div>
+          <div class="bar-row"><span>Dry toner</span><span class="track"><span class="fill" style="width:78%;background:var(--grey)"></span></span><span class="v">5–9 µm</span></div>
+        </div>
+        <p class="small muted">HP white paper figures.<sup><a href="#s2">2</a></sup></p>
+        <h3 style="margin-top:22px">Solids, from can to paper</h3>
+        <div class="bars">
+          <div class="bar-row"><span>Ink can (paste)</span><span class="track"><span class="fill" style="width:20%;background:var(--m)"></span></span><span class="v">~20 %</span></div>
+          <div class="bar-row"><span>Ink tank</span><span class="track"><span class="fill" style="width:2.5%;background:var(--m)"></span></span><span class="v">2–3 %</span></div>
+          <div class="bar-row"><span>On BID roller</span><span class="track"><span class="fill" style="width:22%;background:var(--m)"></span></span><span class="v">20–25 %</span></div>
+          <div class="bar-row"><span>On paper</span><span class="track"><span class="fill" style="width:100%;background:var(--m)"></span></span><span class="v">dry film</span></div>
+        </div>
+        <p class="small muted">From the HP Indigo 7000 paper and BID patents.<sup><a href="#s3">3</a><a href="#s9">9</a></sup></p>
+        <h3 style="margin-top:22px">Beyond CMYK</h3>
+        <p class="small">Spot colours are mixed off-press from 11 base inks, covering up to 97 % of the Pantone range. Special inks include Premium White, Silver, fluorescent pink, invisible yellow and blue (UV), light cyan, light magenta and a digital primer for difficult stocks.<sup><a href="#s2">2</a><a href="#s16">16</a></sup></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MODES ===================== -->
+  <section class="block" id="modes">
+    <div class="head"><span class="n">5</span>Printing modes</div>
+    <h2>Multi-shot, one-shot <em>and EPM</em></h2>
+    <div class="modes">
+      <div class="mode"><h3>Multi-shot</h3>
+        <div class="lane"><span style="background:var(--c)">C</span><span style="background:var(--m)">M</span><span style="background:var(--y)">Y</span><span style="background:var(--k)">K</span></div>
+        <p class="small">The sheetfed default. The gripper holds the sheet on the impression drum for one turn per colour, so four colours take four turns. That is why the HP Indigo 7000 made 14,400 separations an hour in every mode: 3,600 four-colour sheets or 14,400 one-colour sheets.<sup><a href="#s4">4</a><a href="#s7">7</a></sup></p></div>
+      <div class="mode"><h3>One-shot</h3>
+        <div class="lane"><span style="background:linear-gradient(90deg,var(--c),var(--m),var(--y),var(--k))">CMYK at once</span></div>
+        <p class="small">All separations pile up on the blanket first, then transfer together. Standard on roll-fed label and packaging presses, because a web cannot wrap round the drum. On sheetfed presses it is used for synthetics, metallised and heat-sensitive stocks.<sup><a href="#s2">2</a><a href="#s19">19</a></sup></p></div>
+      <div class="mode"><h3>Enhanced Productivity Mode</h3>
+        <div class="lane"><span style="background:var(--c)">C</span><span style="background:var(--m)">M</span><span style="background:var(--y)">Y</span></div>
+        <p class="small">Prints CMY only and builds black from the three. Dropping one imaging cycle per sheet gives up to 33 % more output: the 120K goes from 4,500 to 6,000 B2 sheets an hour.<sup><a href="#s2">2</a><a href="#s14">14</a></sup></p></div>
+    </div>
+  </section>
+
+  <!-- ===================== LEPX ===================== -->
+  <section class="block" id="lepx">
+    <div class="head"><span class="n">6</span>LEPx · HP Indigo V12</div>
+    <div class="two">
+      <div>
+        <h2>From one engine to <em>six in a row</em></h2>
+        <p>Classic LEP is one engine making colours one after another, so more colours means fewer prints. LEPx, launched in the V12 label press, lines up to six imaging engines along a heated blanket <em>belt</em> several metres long. Each engine has a charge unit, a Photo Imaging Drum, a fixed LED head and two BIDs.<sup><a href="#s2">2</a></sup></p>
+        <p>The belt collects every colour as it passes, then transfers the whole stack to the web in one go. Up to six colours print in one belt turn at 120 m/min; seven to twelve take two turns at 60 m/min. The repeat length is effectively endless (HP calls it infinite frame), with images up to 5.33 m long.<sup><a href="#s2">2</a><a href="#s17">17</a></sup></p>
+        <p><a class="btn ghost" href="figure.html?m=lepx">Open Fig. 03 · LEPx in 3D</a></p>
+      </div>
+      <div>
+        <table class="tbl">
+          <thead><tr><th></th><th>Classic LEP</th><th>LEPx (V12)</th></tr></thead>
+          <tbody>
+            <tr><td>Imaging engines</td><td>1</td><td>Up to 6</td></tr>
+            <tr><td>Light source</td><td>Laser + polygon mirror</td><td>LED array, &gt;20,000 diodes, no moving parts</td></tr>
+            <tr><td>Photoconductor</td><td>PIP foil on a drum</td><td>Photo Imaging Drum, about 100× the life</td></tr>
+            <tr><td>Blanket</td><td>Drum</td><td>Belt, several metres</td></tr>
+            <tr><td>Inks</td><td>Up to 7 BIDs</td><td>Up to 12 (2 per engine)</td></tr>
+            <tr><td>Speed</td><td>Drops as colours are added</td><td>120 m/min up to 6 colours</td></tr>
+          </tbody>
+        </table>
+        <p class="small muted" style="margin-top:8px">HP LEP/LEPx white paper and V12 specification.<sup><a href="#s2">2</a><a href="#s17">17</a></sup> Beckhoff reports about 100 servo axes synchronised over EtherCAT.<sup><a href="#s20">20</a></sup></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NUMBERS ===================== -->
+  <section class="block">
+    <div class="head"><span class="n">7</span>Numbers worth knowing</div>
+    <div class="nums">
+      <div class="num"><b>33,000</b><span>rpm of the Series 2 polygon mirror, writing 440 million pixels a second<sup><a href="#s6">6</a></sup></span></div>
+      <div class="num"><b>14,400</b><span>colour separations an hour from an HP Indigo 7000, in any mode<sup><a href="#s7">7</a></sup></span></div>
+      <div class="num"><b>6,000</b><span>B2 sheets an hour from the 120K in EPM, more than 2 million a month<sup><a href="#s14">14</a></sup></span></div>
+      <div class="num"><b>120</b><span>metres a minute from the V12, with six engines and up to 12 inks<sup><a href="#s17">17</a></sup></span></div>
+      <div class="num"><b>97 %</b><span>of the Pantone range from 11 base inks<sup><a href="#s2">2</a></sup></span></div>
+      <div class="num"><b>&gt;200</b><span>years, photobook permanence in dark storage (WIR testing)<sup><a href="#s2">2</a></sup></span></div>
+      <div class="num"><b>12.5 t</b><span>the HP Indigo 120K, 9.5 × 4.8 × 2.4 m<sup><a href="#s14">14</a></sup></span></div>
+      <div class="num"><b>3 m/s</b><span>core LEP process speed in 2020, up from 0.61 m/s in 1993<sup><a href="#s2">2</a><a href="#s3">3</a></sup></span></div>
+    </div>
+  </section>
+
+  <!-- ===================== PRESSES ===================== -->
+  <section class="block" id="presses">
+    <div class="head"><span class="n">8</span>Current lineup · late 2026</div>
+    <h2>The <em>presses</em> on HP's page today</h2>
+    <p class="narrow muted">From HP's current product pages and brochures. The 15K, 100K, 12000, 7900, 6900, 8K and 25K are no longer sold new.<sup><a href="#s1">1</a></sup></p>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Press</th><th>Format</th><th>Max size</th><th>Speed</th><th>Inks</th><th>For</th></tr></thead>
+        <tbody>
+          <tr><td><b>120K</b></td><td>Sheetfed B2</td><td class="num">750 × 530 mm</td><td class="num">4,500 sph 4/0 · 6,000 EPM</td><td class="num">4 + 1</td><td>High-volume commercial, books, VDP<sup><a href="#s14">14</a></sup></td></tr>
+          <tr><td><b>18K</b></td><td>Sheetfed B2</td><td class="num">750 × 530 mm</td><td class="num">3,450 sph 4/0 · 4,600 EPM</td><td class="num">7</td><td>Commercial, photo, cartons, labels<sup><a href="#s14">14</a></sup></td></tr>
+          <tr><td><b>7K+</b></td><td>Sheetfed SRA3</td><td class="num">330 × 482 mm</td><td class="num">120 A4 ppm · 160 EPM</td><td class="num">up to 7</td><td>Collateral, direct mail, photo<sup><a href="#s15">15</a></sup></td></tr>
+          <tr><td><b>35K</b></td><td>Sheetfed B2, packaging</td><td class="num">750 × 530 mm</td><td class="num">3,450 sph · 4,600 EPM</td><td class="num">7</td><td>Folding cartons, rigid boxes, IML<sup><a href="#s14">14</a></sup></td></tr>
+          <tr><td><b>6K+</b></td><td>Roll, narrow web</td><td class="num">340 mm web</td><td class="num">30 m/min · 40 EPM</td><td class="num">up to 7</td><td>Labels, sleeves, tubes<sup><a href="#s18">18</a></sup></td></tr>
+          <tr><td><b>V12</b></td><td>Roll, LEPx</td><td class="num">340 mm web</td><td class="num">120 m/min ≤ 6 colours</td><td class="num">12</td><td>Mid to long-run labels<sup><a href="#s17">17</a></sup></td></tr>
+          <tr><td><b>200K</b></td><td>Roll, mid web</td><td class="num">762 mm web</td><td class="num">56 m/min EPM</td><td class="num">7</td><td>Flexible packaging, pouches<sup><a href="#s14">14</a></sup></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== HISTORY ===================== -->
+  <section class="block" id="history">
+    <div class="head"><span class="n">9</span>History</div>
+    <div class="two">
+      <ul class="time">
+        <li><span class="yr">1977</span><p>Benny Landa founds Indigo in Israel. Presses and ink are still made in Kiryat Gat.<sup><a href="#s12">12</a></sup></p></li>
+        <li><span class="yr">1993</span><p>The E-Print 1000, the first Indigo press, launches at IPEX. Process speed 0.61 m/s.<sup><a href="#s12">12</a><a href="#s3">3</a></sup></p></li>
+        <li><span class="yr">1998</span><p>Series 2 doubles speed to 1.22 m/s and introduces the Binary Ink Developer.<sup><a href="#s3">3</a></sup></p></li>
+        <li><span class="yr">2001–2002</span><p>HP buys Indigo, for about $629M in stock plus up to $253M more.<sup><a href="#s12">12</a><a href="#s13">13</a></sup></p></li>
+        <li><span class="yr">2008</span><p>Series 3, the HP Indigo 7000: charge roller, two-frame blanket, 2.15 m/s.<sup><a href="#s3">3</a></sup></p></li>
+        <li><span class="yr">2012</span><p>Series 4 brings the first B2 presses.<sup><a href="#s2">2</a></sup></p></li>
+        <li><span class="yr">2020</span><p>Series 5 (100K, 6,000 sph) and Series 6, the V12, the first LEPx press.<sup><a href="#s2">2</a></sup></p></li>
+        <li><span class="yr">2024–2026</span><p>120K, 18K, 6K+ and 7K+; the 3,000th labels and packaging installation in 2025.<sup><a href="#s15">15</a><a href="#s18">18</a><a href="#s21">21</a></sup></p></li>
+      </ul>
+      <div class="note"><b>What the 3D drawings simplify.</b> The figures follow HP's published layout and the documented order of operations, but some sizes are estimates: drum diameters come from frame-length arithmetic, the BID close-up exaggerates gaps and layer thickness, and the LEPx engine spacing, heaters and web path are drawn for clarity. Exact numbers that only exist in service manuals (PIP and blanket life, feeder separation, web tension) are left out rather than guessed. Every voltage, temperature and speed shown is from a cited source.</div>
+    </div>
+  </section>
+
+  <!-- ===================== SOURCES ===================== -->
+  <section class="block" id="sources">
+    <div class="head"><span class="n">10</span>Sources and documentation</div>
+    <ol class="src">
+      <li id="s1">HP. HP Indigo digital presses, product lineup. <a href="https://www.hp.com/es-es/industrial-printers/indigo-digital-presses/printing-presses.html">hp.com (es-es)</a></li>
+      <li id="s2">HP. HP Indigo LEP and LEPx technology white paper, March 2020. <a href="https://www.hp.com/content/dam/hpi/press/press-kits/2020/pre-drupa-hp-portfolio-reveal/HP_IND_A4_LEPx_whitepaper.pdf">PDF</a></li>
+      <li id="s3">Lee, Gila &amp; Tagansky. The HP Indigo 7000 digital press (Series 3). Journal of the Imaging Society of Japan, 2011. <a href="https://www.jstage.jst.go.jp/article/isj/50/1/50_1_36/_pdf">J-STAGE PDF</a></li>
+      <li id="s4">Tagansky. LEP technology. IS&amp;T Reporter 27(1), 2012. <a href="https://www.imaging.org/common/uploaded%20files/pdfs/Reporter/Articles/2012_27/REP27_1_TDPF2012_TAGANSKY_PG31.pdf">PDF</a></li>
+      <li id="s5">Chatow. HP Indigo Series 2 technology. NIP18, IS&amp;T, 2002. <a href="https://library.imaging.org/admin/apis/public/api/ist/website/downloadArticle/print4fab/18/1/art00030_1">IS&amp;T library</a></li>
+      <li id="s6">Tzori. Control mechanisms for print quality assurance in HP Indigo presses. NIP20, IS&amp;T, 2004. <a href="https://library.imaging.org/admin/apis/public/api/ist/website/downloadArticle/print4fab/20/1/art00015_2">IS&amp;T library</a></li>
+      <li id="s7">HP Indigo 7000 Digital Press User Guide, 2008 (archived). <a href="https://web.archive.org/web/2020id_/https://h10032.www1.hp.com/ctg/Manual/c01493529.pdf">web.archive.org PDF</a></li>
+      <li id="s8">HP patent US20150055984: BID voltages measured on an HP Indigo 7000; ElectroInk formulation. <a href="https://patents.google.com/patent/US20150055984">Google Patents</a></li>
+      <li id="s9">HP patent US20140295089A1: binary ink developer, solids after the squeegee. <a href="https://patents.google.com/patent/US20140295089A1/en">Google Patents</a></li>
+      <li id="s10">HP patent US10379456B2: charge roller and PIP. <a href="https://patents.google.com/patent/US10379456B2/en">Google Patents</a></li>
+      <li id="s11">HP patents US9031470B2 (PIP foil mounting) and US11249435 (cleaning station). <a href="https://patents.google.com/patent/US9031470B2/en">US9031470B2</a> · <a href="https://patents.google.com/patent/US11249435">US11249435</a></li>
+      <li id="s12">Wikipedia. HP Indigo Division. <a href="https://en.wikipedia.org/wiki/HP_Indigo_Division">en.wikipedia.org</a></li>
+      <li id="s13">SEC filing: HP exchange offer for Indigo N.V., March 2002. <a href="https://www.sec.gov/Archives/edgar/data/0000920910/000101287002001440/dex99a5iii.txt">sec.gov</a></li>
+      <li id="s14">HP brochures: 120K (4AA8-3565ENW), 18K (4AA8-3639ENW), 35K (4AA7-7229ENW), 200K (4AA8-2669ENW), 12000 (4AA6-3965ENW). <a href="https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=4AA8-3565ENW">120K</a> · <a href="https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=4AA8-3639ENW">18K</a> · <a href="https://www.hp.com/us-en/industrial-printers/indigo-digital-presses/labels-flexible-packaging-digital-presses/200k-printing-press.html">200K</a></li>
+      <li id="s15">HP Indigo 7K+ product page and launch coverage, March 2026. <a href="https://www.hp.com/us-en/industrial-printers/indigo-digital-presses/commercial-digital-presses/7k-plus-printing-press.html">hp.com</a> · <a href="https://www.piworld.com/article/hp-unveils-indigo-7k-and-ai-driven-automation-strategy/">piworld</a></li>
+      <li id="s16">HP. ElectroInk overview. <a href="https://www.hp.com/gb-en/industrial-printers/indigo-digital-presses/electroink.html">hp.com</a></li>
+      <li id="s17">HP Indigo V12 product page and brochure (4AA8-2066ENW). <a href="https://www.hp.com/us-en/industrial-printers/indigo-digital-presses/labels-flexible-packaging-digital-presses/v12-printing-press.html">hp.com</a></li>
+      <li id="s18">HP Indigo 6K+ brochure (4AA8-4946ENW) and launch note. <a href="https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=4AA8-4946ENW">brochure</a> · <a href="https://www.printing.org/content/2025/07/10/hp-introduces-the-hp-indigo-6k--digital-press--providing-the-tools-to-maximize-productivity-and-reliability-for-the-future-of-work">printing.org</a></li>
+      <li id="s19">WhatTheyThink. HP Indigo updates (one-shot, PIP life, Series 3). <a href="https://whattheythink.com/articles/79901-inkjet-drupa-hp-indigo-updates/">whattheythink.com</a></li>
+      <li id="s20">Beckhoff application report on the HP Indigo V12, 2021. <a href="https://beckhoff.com/media/downloads/application-reports-downloads/2021/pcc_0321_hp_e.pdf">PDF</a></li>
+      <li id="s21">HP. The technology of print evolution; Labelexpo 2025 milestone. <a href="https://www.hp.com/us-en/industrial-digital-presses/learning-center/technology-of-print-evolution.html">hp.com</a> · <a href="https://www.zawya.com/en/press-release/companies-news/hp-showcases-nonstop-digital-printing-at-labelexpo-europe-2025-and-celebrates-milestone-in-labels-and-packaging-jy38aszp">zawya</a></li>
+    </ol>
+  </section>
+
+</main>
+<footer>
+  <div class="wrap">An independent explainer built from public HP documents, papers and patents. Not affiliated with or endorsed by HP Inc. HP and Indigo are trademarks of HP Inc. 3D drawings built with the Inkworks kit (three.js, MIT).</div>
+</footer>
+</body>
+</html>

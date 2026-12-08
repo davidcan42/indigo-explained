@@ -7,6 +7,7 @@ engineering-drawing style, every motion driven by one angle so you can pause, st
 | Page | What it shows |
 | --- | --- |
 | `index.html` | The long-form explainer: the six-step LEP cycle, a component catalogue, ElectroInk, multi-shot / one-shot / EPM, LEPx, current lineup, history and numbered sources |
+| `learn.html` | The hands-on tour: 10 steps, one line of text and one thing to click or drag per step (charge the plate, draw with the laser, ink it, heat the blanket, pull the paper, ElectroInk vs toner, colour modes, LEPx, your print). `#1` to `#10` open a step. Code in `js/learn/` and `css/learn.css`; it reuses `kit.js` and the mechanism models unchanged. Linked from the explainer header ("Hands-on tour") and back again ("Explainer") |
 | `figure.html?m=press` | Fig. 01: sheetfed LEP engine, multi-shot CMYK: plate, charge roller, laser head, 7 BIDs, erase bar, heated blanket, impression drum with gripper, feeder, stacker |
 | `figure.html?m=bid` | Fig. 02: Binary Ink Developer close-up with measured voltages |
 | `figure.html?m=lepx` | Fig. 03: HP Indigo V12 LEPx: six engines on one blanket belt, label web |

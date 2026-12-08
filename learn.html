@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Indigo, hands-on</title>
+<meta name="description" content="Learn how an HP Indigo digital press prints, one hands-on step at a time: charge the plate, write with the laser, ink it, heat the blanket and print your own sheet.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/learn.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+<script type="module" src="js/learn/app.js"></script>
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <canvas id="gl" aria-label="Interactive 3D view of the step" role="img"></canvas>
+  <div class="tags" id="tags" aria-hidden="true"></div>
+</div>
+
+<header class="lbar">
+  <a class="brand" href="index.html" title="Back to the full explainer">Indigo, <em>hands-on</em></a>
+  <nav class="prog" id="prog" aria-label="Steps"></nav>
+  <span class="count" id="count" aria-live="polite">1 / 10</span>
+  <a class="exit" href="index.html"><span class="long">Full </span>explainer <span aria-hidden="true">↗</span></a>
+</header>
+
+<section class="card" id="card" aria-live="polite">
+  <div class="kick" id="kick"></div>
+  <h1 class="line" id="line"></h1>
+  <div class="ctrl" id="ctrl"></div>
+  <div class="foot">
+    <p class="hint" id="hint"><span class="hint-ic" id="hintIc" aria-hidden="true"></span><span id="hintText"></span></p>
+    <div class="nav">
+      <button class="b ghost" id="back" type="button">Back</button>
+      <button class="b" id="next" type="button">Next <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</section>
+
+<div class="fallback" id="fallback" hidden>
+  <p>This hands-on tour needs WebGL, which this browser has turned off.</p>
+  <a class="b" href="index.html">Read the full explainer instead</a>
+</div>
+
+<noscript><div class="fallback"><p>This hands-on tour needs JavaScript.</p><a class="b" href="index.html">Read the full explainer instead</a></div></noscript>
+</body>
+</html>

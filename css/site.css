@@ -29,6 +29,9 @@ a { color: inherit; }
 .btn { display: inline-flex; align-items: center; gap: 8px; font: 500 12px/1 var(--mono); letter-spacing: .04em; text-decoration: none; padding: 9px 12px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); white-space: nowrap; }
 .btn.ghost { background: transparent; color: var(--ink); }
 .btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.tour { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.tour:hover { background: var(--ink); border-color: var(--ink); }
+.bar .cta + .btn { margin-left: -12px; }
 
 /* hero */
 .hero { padding: 64px 0 36px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: end; }
@@ -156,6 +159,7 @@ footer { margin-top: 56px; border-top: 1.5px solid var(--ink); padding: 18px 0 4
   .parts { grid-template-columns: 1fr; }
   .bar-row { grid-template-columns: 110px 1fr 56px; }
   .hero { padding-top: 36px; }
+  .bar .press3d { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .fig-card { transition: none; } }
 sup a + a::before { content: ","; color: var(--ink-3); padding-right: 1px; }
